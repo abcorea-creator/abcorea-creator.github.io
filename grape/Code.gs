@@ -36,7 +36,7 @@ function json_(obj) {
 }
 
 const BOOK_SHEET = '천인보';
-const MAX_LINE = 120;
+const MAX_LINE = 500;
 
 function getBookSheet_() {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
