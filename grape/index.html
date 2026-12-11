@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생전 장례식 · 내 인생의 천인보</title>
+<meta name="claude:search" content="책 『포도를 먹는 몇 가지 방법』과 이어지는 한 쪽짜리 누리집 시안. 살아 있을 때 서로의 안부를 묻는 생전 장례식 누리집으로, 저자와 인연 있는 사람이 이름과 안부 한 줄을 남기고, 천인보에 공개할지 저자에게만 보낼지 고른다. 짙은 포도색 띠와 흰 바탕, 포도송이 그림 하나뿐인 단순한 방명록 같은 페이지.">
+<link rel="icon" href="../assets/favicon.png">
+<meta property="og:title" content="생전 장례식 · 내 인생의 천인보">
+<meta property="og:description" content="국화 대신, 포도 한 송이를. 살아 있을 때 서로의 안부를 묻는 이정기의 생전 장례식 누리집입니다.">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 조용하고 다정하게, 최대한 단순하게
+   IDEA: 빈소 대신 방명록 한 장. 이름 하나가 포도 한 알
+   PICTURE: 첫 화면의 포도송이 하나
+   COLOUR and TYPE: 짙은 포도색 띠 + 흰 바탕 + 연두 버튼 / 고운바탕 제목, 본고딕 본문
+   LAYOUT: 한 쪽 세로 흐름. 인사 → 천인보 → 이름 남기기 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140c18);--ink:light-dark(#22172a,#efe8f2);--soft:light-dark(#6b5f73,#b7a9c0);--line:light-dark(#e6e0ea,#2e2236);--grape:#3b1d4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2{font-family:"Gowun Batang",serif;line-height:1.25;text-wrap:balance;margin:0 0 16px}
+h2{font-size:clamp(26px,4vw,34px)}
+p{margin:0 0 1em}
+.band{padding:clamp(40px,7vw,88px) max(6vw,18px)}
+.wrap{max-width:640px;margin:0 auto}
+.hero{background:var(--grape);color:#f6f0f8;text-align:center;position:relative}
+.badge{position:absolute;top:14px;left:max(4vw,14px);display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(201,220,106,.6);font-size:13px;font-weight:500;color:#f3ecf6;text-decoration:none}
+.hero .badge svg{width:20px;height:20px;margin:0;flex:none;display:block}
+@media(max-width:420px){.hero{padding-top:64px}}
+.hero #g{width:min(220px,55vw);height:auto;display:block;margin:0 auto 24px}
+.hero h1{font-size:clamp(32px,6vw,48px)}
+.hero p{color:#ddd0e4}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:#c9dc6a;color:#24132c;font:500 16px "Noto Sans KR",sans-serif;text-decoration:none;cursor:pointer;margin-top:12px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9fb43c;outline-offset:2px}
+.note{font-size:13px;color:#b9a8c3;margin-top:18px}
+blockquote{margin:24px 0 0;font-family:"Gowun Batang",serif;font-size:20px;border-inline-start:3px solid #9fb43c;padding-inline-start:18px}
+.soft{color:var(--soft)}
+.alt{background:light-dark(#f6f3f8,#1a1120)}
+ul.names{list-style:none;padding:0;margin:0}
+.names li{padding:12px 0;border-bottom:1px solid var(--line)}
+.names b{font-family:"Gowun Batang",serif;font-size:19px;margin-inline-end:10px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,textarea{font:16px "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 14px;min-height:48px;width:100%}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;min-height:22px;height:22px;margin-top:4px;flex:none}
+fieldset.pick{border:1px solid var(--line);border-radius:10px;padding:10px 16px 6px;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}legend{font-weight:500;font-size:15px;padding:0 6px}.check small{display:block;font-size:13px}
+#msg{display:none;padding:14px 16px;border-radius:10px;background:light-dark(#eef4d8,#26301a);font-size:15px}
+#msg.on{display:block}
+footer{background:var(--grape);color:#d9cce0;font-size:14px;text-align:center}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header class="hero band"><a class="badge" href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#c9dc6a"/><g fill="#3b1d4a"><circle cx="7" cy="8" r="2.4"/><circle cx="13" cy="8" r="2.4"/><circle cx="10" cy="12" r="2.4"/><circle cx="10" cy="16" r="1.9"/></g><path d="M10 5.6 C10 4 11 3 12.4 2.6" stroke="#3b1d4a" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>이정기 생전 장례식 누리집</a><div class="wrap">
+<svg viewBox="0 0 220 250" aria-hidden="true" id="g"></svg>
+<h1>국화 대신,<br>포도 한 송이를</h1>
+<p>살아 있을 때 서로의 안부를 묻는, 이정기의 생전 장례식을 위한 누리집입니다.<br>내 삶의 고비마다 곁에 있었던 이름들을 새기는 ‘내 인생의 천인보’입니다.</p>
+<a class="btn" href="#leave">이름 남기기</a>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>빈소 대신 누리집을 엽니다</h2>
+<p>죽은 뒤의 장례식은 치르지 말라고 유언장에 적었습니다. 대신 살아 있을 때 서로의 안부를 확인하고 싶습니다. 잘 지내는지, 어디서 무엇을 하며 사는지. 오랜만에 이름을 불러 보고, 고맙다는 말과 미안하다는 말을 건네는 곳입니다.</p><p>들르셔서 이름과 함께 지금의 안부 한 줄을 남겨 주세요. 저도 안부를 전하겠습니다.</p>
+<blockquote>죽은 자는 조문객의 얼굴을 보지 못한다. 살아 있는 나는 볼 수 있다. 고맙다는 말을 직접 할 수 있다.</blockquote>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>내 인생의 천인보</h2>
+<p class="soft">공개를 고른 이름은 남기는 즉시 한 알씩 새겨집니다. 지금까지 <b id="cnt">0</b>명.</p>
+<ul class="names" id="names"></ul>
+</div></section>
+
+<section id="leave" class="band"><div class="wrap">
+<h2>이름 한 알 남기기</h2>
+<form id="f" novalidate>
+<label>이름<input id="nm" maxlength="20" autocomplete="name"></label>
+<label>함께한 기억이나 요즘 안부 한 줄<textarea id="ln" rows="3" maxlength="80"></textarea></label>
+<fieldset class="pick"><legend>공개 범위</legend><label class="check"><input type="radio" name="vis" value="public" checked><span>천인보에 공개</span></label><label class="check"><input type="radio" name="vis" value="private"><span>저자에게만 공개</span></label></fieldset>
+<input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<button class="btn" id="sb" type="submit" style="justify-self:center">포도 한 알 올리기</button>
+<div id="msg" role="status"></div>
+</form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+『포도를 먹는 몇 가지 방법』 · Flow Walker 이정기 · <a href="../">모바일 명함</a>
+</div></footer>
+
+<script>
+{
+const API="https://script.google.com/macros/s/AKfycbzQF_UNoHoZvzppgvcJrGFjTzP7507BBk1LWceN-DoSl6pNAc7ycue14gxq22NADHjy6A/exec";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ready=false;
+const rows=[5,6,5,4,3,2,1];let o='<defs><radialGradient id="r" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#c58ede"/><stop offset=".55" stop-color="#6d3587"/><stop offset="1" stop-color="#2a1035"/></radialGradient></defs>';
+o+='<path d="M110 34 C107 18 114 8 126 2" stroke="#9fb43c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M114 30 C138 2 180 4 192 22 C176 26 172 38 176 50 C156 44 138 50 128 42Z" fill="#8aa232"/>';
+rows.forEach((n,i)=>{for(let j=0;j<n;j++){const x=110+(j-(n-1)/2)*30,y=52+i*26;o+=`<circle cx="${x}" cy="${y}" r="15" fill="url(#r)"/><circle cx="${x-5}" cy="${y-6}" r="3.5" fill="#fff" opacity=".4"/>`}});
+$('g').innerHTML=o;
+function show(items){
+ $('cnt').textContent=items.length.toLocaleString('ko-KR');
+ $('names').innerHTML=items.length?items.map(p=>`<li><b>${esc(p.name)}</b><span class="soft">${esc(p.line)}</span></li>`).join(''):'<li class="soft">첫 이름을 기다립니다.</li>';
+}
+async function load(){
+ try{const r=await fetch(API+'?book=grape');const d=await r.json();
+  if(d.book==='grape'){ready=true;show(Array.isArray(d.items)?d.items:[])}
+  else{$('names').innerHTML='<li class="soft">천인보를 준비하고 있습니다. 곧 열립니다.</li>'}
+ }catch(e){$('names').innerHTML='<li class="soft">천인보를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</li>'}
+}
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();const m=$('msg');m.classList.add('on');
+ const name=$('nm').value.trim(),line=$('ln').value.trim(),vis=document.querySelector('input[name=vis]:checked').value;
+ if(!name){m.textContent='이름을 적어 주세요.';$('nm').focus();return}
+ if(!ready){m.textContent='천인보를 준비하고 있습니다. 조금 뒤에 다시 남겨 주세요.';return}
+ $('sb').disabled=true;m.textContent='올리는 중입니다…';
+ try{const r=await fetch(API,{method:'POST',body:JSON.stringify({book:'grape',name,line,vis,website:$('hp').value})});const d=await r.json();
+  if(d.ok){m.textContent=vis==='public'?'고맙습니다. 천인보에 한 알 새겨졌습니다.':'고맙습니다. 저자에게만 전해집니다.';e.target.reset();if(vis==='public')load()}
+  else{m.textContent=d.error||'저장하지 못했습니다. 다시 눌러 주세요.'}
+ }catch(err){m.textContent='저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'}
+ $('sb').disabled=false;
+});
+load();
+}
+</script>
+</body>
+</html>
