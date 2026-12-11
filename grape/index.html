@@ -52,6 +52,8 @@ input,textarea{font:16px "Noto Sans KR",sans-serif;color:var(--ink);background:v
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
 .check input{width:22px;min-height:22px;height:22px;margin-top:4px;flex:none}
 fieldset.pick{border:1px solid var(--line);border-radius:10px;padding:10px 16px 6px;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}legend{font-weight:500;font-size:15px;padding:0 6px}.check small{display:block;font-size:13px}
+.names li span{display:block;white-space:pre-line}
+.pager{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:20px;font-size:15px}.pager button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px "Noto Sans KR",sans-serif;cursor:pointer}.pager button:disabled{opacity:.4;cursor:default}
 #msg{display:none;padding:14px 16px;border-radius:10px;background:light-dark(#eef4d8,#26301a);font-size:15px}
 #msg.on{display:block}
 footer{background:var(--grape);color:#d9cce0;font-size:14px;text-align:center}
@@ -76,6 +78,7 @@ footer a{color:inherit}
 <h2>내 인생의 천인보</h2>
 <p class="soft">공개를 고른 이름은 남기는 즉시 한 알씩 새겨집니다. 지금까지 <b id="cnt">0</b>명.</p>
 <ul class="names" id="names"></ul>
+<nav class="pager" id="pager" aria-label="천인보 쪽 이동" hidden><button type="button" id="prev">이전</button><span id="pg"></span><button type="button" id="next">다음</button></nav>
 </div></section>
 
 <section id="leave" class="band"><div class="wrap">
@@ -104,10 +107,16 @@ const rows=[5,6,5,4,3,2,1];let o='<defs><radialGradient id="r" cx=".35" cy=".3" 
 o+='<path d="M110 34 C107 18 114 8 126 2" stroke="#9fb43c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M114 30 C138 2 180 4 192 22 C176 26 172 38 176 50 C156 44 138 50 128 42Z" fill="#8aa232"/>';
 rows.forEach((n,i)=>{for(let j=0;j<n;j++){const x=110+(j-(n-1)/2)*30,y=52+i*26;o+=`<circle cx="${x}" cy="${y}" r="15" fill="url(#r)"/><circle cx="${x-5}" cy="${y-6}" r="3.5" fill="#fff" opacity=".4"/>`}});
 $('g').innerHTML=o;
-function show(items){
- $('cnt').textContent=items.length.toLocaleString('ko-KR');
- $('names').innerHTML=items.length?items.map(p=>`<li><b>${esc(p.name)}</b><span class="soft">${esc(p.line)}</span></li>`).join(''):'<li class="soft">첫 이름을 기다립니다.</li>';
+const PER=10;let all=[],page=1;
+function show(items){all=items.slice().reverse();$('cnt').textContent=all.length.toLocaleString('ko-KR');go(1,false)}
+function go(n,scroll){
+ const pages=Math.max(1,Math.ceil(all.length/PER));page=Math.min(Math.max(1,n),pages);
+ const part=all.slice((page-1)*PER,page*PER);
+ $('names').innerHTML=part.length?part.map(p=>`<li><b>${esc(p.name)}</b><span class="soft">${esc(p.line)}</span></li>`).join(''):'<li class="soft">첫 이름을 기다립니다.</li>';
+ $('pager').hidden=pages<=1;$('pg').textContent=page+' / '+pages;$('prev').disabled=page===1;$('next').disabled=page===pages;
+ if(scroll)$('names').scrollIntoView({behavior:'smooth',block:'start'});
 }
+$('prev').addEventListener('click',()=>go(page-1,true));$('next').addEventListener('click',()=>go(page+1,true));
 async function load(){
  try{const r=await fetch(API+'?book=grape');const d=await r.json();
   if(d.book==='grape'){ready=true;show(Array.isArray(d.items)?d.items:[])}
