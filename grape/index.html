@@ -54,7 +54,7 @@ input,textarea{font:16px "Noto Sans KR",sans-serif;color:var(--ink);background:v
 .check input{width:22px;min-height:22px;height:22px;margin-top:4px;flex:none}
 fieldset.pick{border:1px solid var(--line);border-radius:10px;padding:4px 14px 8px;margin:0}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:67%;margin:6px auto 2px}.opts .check{display:block;position:relative;font-weight:500}.opts .check input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.opts .check span{display:flex;align-items:center;justify-content:center;min-height:32px;padding:0 6px;border-radius:999px;border:1px solid var(--line);font-size:11px;white-space:nowrap;color:var(--ink)}.opts .check input:checked+span{background:#c9dc6a;border-color:#c9dc6a;color:#24132c}.opts .check input:focus-visible+span{outline:3px solid #9fb43c;outline-offset:2px}legend{font-weight:500;font-size:15px;padding:0 6px}.check small{display:block;font-size:13px}
 .names li span{display:block;white-space:pre-line}
-.pager{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:20px;font-size:15px}.pager button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px "Noto Sans KR",sans-serif;cursor:pointer}.pager button:disabled{opacity:.4;cursor:default}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:16px}.pager button{min-width:36px;height:36px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px "Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;cursor:pointer}.pager button[aria-current=page]{background:var(--grape);border-color:var(--grape);color:#f6f0f8;font-weight:500}.pager button:disabled{opacity:.35;cursor:default}.pager .gap{color:var(--soft);padding:0 2px}
 #msg{display:none;padding:14px 16px;border-radius:10px;background:light-dark(#eef4d8,#26301a);font-size:15px}
 #msg.on{display:block}
 .book{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:24px;align-items:start;margin-top:8px}
@@ -70,7 +70,10 @@ fieldset.pick{border:1px solid var(--line);border-radius:10px;padding:4px 14px 8
 .vines b{font-family:"Gowun Batang",serif;font-weight:700;margin-inline-end:6px}
 .small{font-size:14px;text-align:center}
 @media(max-width:520px){.book{grid-template-columns:1fr;gap:14px}.book img{max-width:180px;margin:0 auto}}
-footer{background:var(--grape);color:#d9cce0;font-size:14px;text-align:center}
+footer{background:var(--grape);color:#d9cce0;font-size:14px;line-height:1.6;text-align:center}
+footer.band{padding-block:18px}
+#leave{padding-block:24px 28px}
+#leave .btn{margin-top:2px}
 footer a{color:inherit}
 footer .chat{display:inline-block;margin-top:8px;color:#e6f0b0}
 </style>
@@ -119,7 +122,7 @@ footer .chat{display:inline-block;margin-top:8px;color:#e6f0b0}
 <h2>내 인생의 천인보</h2>
 <p class="soft">공개를 고른 이름은 남기는 즉시 한 알씩 새겨집니다. 지금까지 <b id="cnt">0</b>명.</p>
 <ul class="names" id="names"></ul>
-<nav class="pager" id="pager" aria-label="천인보 쪽 이동" hidden><button type="button" id="prev">이전</button><span id="pg"></span><button type="button" id="next">다음</button></nav>
+<nav class="pager" id="pager" aria-label="천인보 쪽 이동" hidden></nav>
 </div></section>
 
 <section id="leave" class="band alt"><div class="wrap">
@@ -149,16 +152,22 @@ const rows=[5,6,5,4,3,2,1];let o='<defs><radialGradient id="r" cx=".35" cy=".3" 
 o+='<path d="M110 34 C107 18 114 8 126 2" stroke="#9fb43c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M114 30 C138 2 180 4 192 22 C176 26 172 38 176 50 C156 44 138 50 128 42Z" fill="#8aa232"/>';
 rows.forEach((n,i)=>{for(let j=0;j<n;j++){const x=110+(j-(n-1)/2)*30,y=52+i*26;o+=`<circle cx="${x}" cy="${y}" r="15" fill="url(#r)"/><circle cx="${x-5}" cy="${y-6}" r="3.5" fill="#fff" opacity=".4"/>`}});
 $('g').innerHTML=o;
-const PER=10;let all=[],page=1;
+const PER=5;let all=[],page=1;
 function show(items){all=items.slice().reverse();$('cnt').textContent=all.length.toLocaleString('ko-KR');go(1,false)}
 function go(n,scroll){
  const pages=Math.max(1,Math.ceil(all.length/PER));page=Math.min(Math.max(1,n),pages);
  const part=all.slice((page-1)*PER,page*PER);
  $('names').innerHTML=part.length?part.map(p=>`<li><b>${esc(p.name)}</b><span class="soft">${esc(p.line)}</span></li>`).join(''):'<li class="soft">첫 이름을 기다립니다.</li>';
- $('pager').hidden=pages<=1;$('pg').textContent=page+' / '+pages;$('prev').disabled=page===1;$('next').disabled=page===pages;
+ pager(pages);
  if(scroll)$('names').scrollIntoView({behavior:'smooth',block:'start'});
 }
-$('prev').addEventListener('click',()=>go(page-1,true));$('next').addEventListener('click',()=>go(page+1,true));
+function pager(pages){
+ const nav=$('pager');nav.hidden=all.length===0;
+ const b=(n,label,aria,cur,dis)=>`<button type="button" data-p="${n}" aria-label="${aria}"${cur?' aria-current="page"':''}${dis?' disabled':''}>${label}</button>`;
+ let nums=[];for(let i=1;i<=pages;i++){if(i===1||i===pages||Math.abs(i-page)<=1)nums.push(i);else if(nums[nums.length-1]!=='…')nums.push('…')}
+ nav.innerHTML=b(page-1,'‹','이전 쪽',false,page===1)+nums.map(n=>n==='…'?'<span class="gap">…</span>':b(n,n,n+'쪽',n===page,false)).join('')+b(page+1,'›','다음 쪽',false,page===pages);
+}
+$('pager').addEventListener('click',e=>{const t=e.target.closest('button[data-p]');if(t&&!t.disabled)go(Number(t.dataset.p),true)});
 async function load(){
  try{const r=await fetch(API+'?book=grape');const d=await r.json();
   if(d.book==='grape'){ready=true;show(Array.isArray(d.items)?d.items:[])}
