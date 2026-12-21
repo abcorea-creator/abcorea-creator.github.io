@@ -63,14 +63,14 @@ fieldset.pick{border:1px solid var(--line);border-radius:10px;padding:10px 16px 
 .book img{width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 10px 24px rgba(40,16,52,.22)}
 .book .sub{font-family:"Gowun Batang",serif;font-size:19px;margin:0 0 4px}
 .book .meta{font-size:14px;margin:0 0 14px}
-.buy{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
-.buy .btn{margin-top:0}
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 10px}
+.buy .btn{margin-top:0;justify-content:center;padding:0 10px}
 .btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .vines{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px}
 .vines li{display:flex;gap:12px;align-items:baseline;font-size:16px;line-height:1.6}
 .vines i{flex:none;width:14px;height:14px;border-radius:50%;transform:translateY(2px)}
 .vines b{font-family:"Gowun Batang",serif;font-weight:700;margin-inline-end:6px}
-.small{font-size:14px}
+.small{font-size:14px;text-align:center}
 @media(max-width:520px){.book{grid-template-columns:1fr}.book img{max-width:200px;margin:0 auto}}
 footer{background:var(--grape);color:#d9cce0;font-size:14px;text-align:center}
 footer a{color:inherit}
