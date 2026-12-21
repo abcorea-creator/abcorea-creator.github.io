@@ -26,52 +26,50 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
-h1,h2{font-family:"Gowun Batang",serif;line-height:1.25;text-wrap:balance;margin:0 0 16px}
+h1,h2{font-family:"Gowun Batang",serif;line-height:1.25;text-wrap:balance;margin:0 0 12px}
 h2{font-size:clamp(26px,4vw,34px)}
 p{margin:0 0 1em}
-.band{padding:clamp(40px,7vw,88px) max(6vw,18px)}
+.band{padding:clamp(28px,5vw,56px) max(6vw,18px)}
 .wrap{max-width:640px;margin:0 auto}
 .hero{background:var(--grape);color:#f6f0f8;text-align:center;position:relative}
 .badge{position:absolute;top:14px;left:max(4vw,14px);display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(201,220,106,.6);font-size:13px;font-weight:500;color:#f3ecf6;text-decoration:none}
 .hero .badge svg{width:20px;height:20px;margin:0;flex:none;display:block}
 @media(max-width:420px){.hero{padding-top:64px}}
-.hero #g{width:min(220px,55vw);height:auto;display:block;margin:0 auto 24px}
+.hero #g{width:min(147px,37vw);height:auto;display:block;margin:0 auto 16px}
 .hero h1{font-size:clamp(32px,6vw,48px)}
 .hero p{color:#ddd0e4}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:#c9dc6a;color:#24132c;font:500 16px "Noto Sans KR",sans-serif;text-decoration:none;cursor:pointer;margin-top:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 26px;border-radius:999px;border:0;background:#c9dc6a;color:#24132c;font:500 16px "Noto Sans KR",sans-serif;text-decoration:none;cursor:pointer;margin-top:8px}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9fb43c;outline-offset:2px}
 .note{font-size:13px;color:#b9a8c3;margin-top:18px}
-blockquote{margin:24px 0 0;font-family:"Gowun Batang",serif;font-size:20px;border-inline-start:3px solid #9fb43c;padding-inline-start:18px}
+blockquote{margin:16px 0 0;font-family:"Gowun Batang",serif;font-size:20px;border-inline-start:3px solid #9fb43c;padding-inline-start:18px}
 .soft{color:var(--soft)}
 .alt{background:light-dark(#f6f3f8,#1a1120)}
-ul.names{list-style:none;padding:0;margin:0}
+ul.names{list-style:none;padding:0;margin:12px 0 0;border-top:1.5px solid var(--soft)}
 .names li{padding:12px 0;border-bottom:1px solid var(--line)}
 .names b{font-family:"Gowun Batang",serif;font-size:19px;margin-inline-end:10px}
-form{display:grid;gap:14px}
-label{display:grid;gap:6px;font-weight:500;font-size:15px}
+form{display:grid;gap:10px}
+label{display:grid;gap:4px;font-weight:500;font-size:15px}
 input,textarea{font:16px "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 14px;min-height:48px;width:100%}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
 .check input{width:22px;min-height:22px;height:22px;margin-top:4px;flex:none}
-fieldset.pick{border:1px solid var(--line);border-radius:10px;padding:10px 16px 6px;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}legend{font-weight:500;font-size:15px;padding:0 6px}.check small{display:block;font-size:13px}
+fieldset.pick{border:1px solid var(--line);border-radius:10px;padding:4px 14px 8px;margin:0}.opts{display:flex;flex-wrap:nowrap;gap:14px}.opts .check{white-space:nowrap;align-items:center;gap:6px;font-size:14.5px}.opts .check input{margin-top:0}legend{font-weight:500;font-size:15px;padding:0 6px}.check small{display:block;font-size:13px}
 .names li span{display:block;white-space:pre-line}
 .pager{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:20px;font-size:15px}.pager button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px "Noto Sans KR",sans-serif;cursor:pointer}.pager button:disabled{opacity:.4;cursor:default}
 #msg{display:none;padding:14px 16px;border-radius:10px;background:light-dark(#eef4d8,#26301a);font-size:15px}
 #msg.on{display:block}
-.hero .more{display:block;margin-top:14px;color:#ddd0e4;font-size:15px}
-.hero .more a{color:#e6f0b0}
 .book{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:24px;align-items:start;margin-top:8px}
 .book img{width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 10px 24px rgba(40,16,52,.22)}
 .book .sub{font-family:"Gowun Batang",serif;font-size:19px;margin:0 0 4px}
 .book .meta{font-size:14px;margin:0 0 14px}
-.buy{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:67%;margin:22px auto 10px}
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:67%;margin:16px auto 8px}
 .buy .btn{margin-top:0;justify-content:center;padding:0 6px;min-height:32px;font-size:11px}
 .btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.vines{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px}
+.vines{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:2px}
 .vines li{display:flex;gap:12px;align-items:baseline;font-size:16px;line-height:1.6}
 .vines i{flex:none;width:14px;height:14px;border-radius:50%;transform:translateY(2px)}
 .vines b{font-family:"Gowun Batang",serif;font-weight:700;margin-inline-end:6px}
 .small{font-size:14px;text-align:center}
-@media(max-width:520px){.book{grid-template-columns:1fr}.book img{max-width:200px;margin:0 auto}}
+@media(max-width:520px){.book{grid-template-columns:1fr;gap:14px}.book img{max-width:180px;margin:0 auto}}
 footer{background:var(--grape);color:#d9cce0;font-size:14px;text-align:center}
 footer a{color:inherit}
 </style>
@@ -82,7 +80,6 @@ footer a{color:inherit}
 <h1>국화 대신,<br>포도 한 송이를</h1>
 <p>살아 있을 때 서로의 안부를 묻는, 이정기의 생전 장례식을 위한 누리집입니다.<br>내 삶의 고비마다 곁에 있었던 이름들을 새기는 ‘내 인생의 천인보’입니다.</p>
 <a class="btn" href="#leave">이름 남기기</a>
-<span class="more">조문 답례로 드리는 책 <a href="#book">『포도를 먹는 몇 가지 방법』 보기</a></span>
 </div></header>
 
 <section class="band"><div class="wrap">
@@ -92,7 +89,7 @@ footer a{color:inherit}
 </div></section>
 
 <section id="book" class="band alt"><div class="wrap">
-<h2>조문 답례로 드리는 책</h2>
+<h2>이정기 자전적 에세이</h2>
 <div class="book">
 <img src="../assets/book-grape.jpg" alt="『포도를 먹는 몇 가지 방법』 표지. 미색 바탕에 청포도와 적포도, 흑포도가 한 송이에 달린 그림" width="668" height="998" loading="lazy">
 <div>
@@ -128,8 +125,8 @@ footer a{color:inherit}
 <h2>이름 한 알 남기기</h2>
 <form id="f" novalidate>
 <label>이름<input id="nm" maxlength="20" autocomplete="name"></label>
-<label>함께한 기억이나 요즘 안부 한 줄<textarea id="ln" rows="5" maxlength="500"></textarea></label>
-<fieldset class="pick"><legend>공개 범위</legend><label class="check"><input type="radio" name="vis" value="public" checked><span>천인보에 공개</span></label><label class="check"><input type="radio" name="vis" value="private"><span>저자에게만 공개</span></label></fieldset>
+<label>함께한 기억이나 요즘 안부 한 줄<textarea id="ln" rows="3" maxlength="500"></textarea></label>
+<fieldset class="pick"><legend>공개 범위</legend><div class="opts"><label class="check"><input type="radio" name="vis" value="public" checked><span>천인보에 공개</span></label><label class="check"><input type="radio" name="vis" value="private"><span>저자에게만 공개</span></label></div></fieldset>
 <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <button class="btn" id="sb" type="submit" style="justify-self:center">포도 한 알 올리기</button>
 <div id="msg" role="status"></div>
