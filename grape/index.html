@@ -209,6 +209,6 @@ load();
 }
 </script>
 <script>/* 카톡 안 브라우저에서는 부크크 구매 링크를 휴대폰 기본 브라우저로 */
-if(/KAKAOTALK/i.test(navigator.userAgent)){document.addEventListener("click",(e)=>{const a=e.target.closest('a[href^="https://bookk.co.kr/"]');if(!a)return;e.preventDefault();location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(a.href)})}</script>
+(function(){if(!/KAKAOTALK/i.test(navigator.userAgent))return;document.addEventListener("click",function(e){var t=e.target,a=t&&t.closest?t.closest('a[href^="https://bookk.co.kr/"]'):null;if(!a)return;e.preventDefault();e.stopPropagation();location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(a.href)},true)})();</script>
 </body>
 </html>
