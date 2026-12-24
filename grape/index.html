@@ -9,12 +9,14 @@
 <link rel="icon" href="../assets/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://abcorea-creator.github.io/grape/">
-<meta property="og:image" content="https://abcorea-creator.github.io/grape/og.png">
+<meta property="og:image" content="https://abcorea-creator.github.io/grape/og-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="이정기 생전 장례식, 내 인생의 천인보">
-<meta property="og:description" content="국화 대신, 포도 한 송이를. 살아 있을 때 서로의 안부를 묻는 이정기의 생전 장례식 누리집입니다.">
+<meta property="og:description" content="국화 대신, 포도 한 송이를. 살아 있을 때 서로의 안부를 묻는 이정기의 생전 장례식 누리집입니다. 자전적 에세이 『포도를 먹는 몇 가지 방법』 출간.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 조용하고 다정하게, 최대한 단순하게
@@ -64,6 +66,10 @@ fieldset.pick{border:1px solid var(--line);border-radius:10px;padding:4px 14px 8
 .buy{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:67%;margin:16px auto 8px}
 .buy .btn{margin-top:0;justify-content:center;padding:0 6px;min-height:32px;font-size:11px}
 .btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.buy.picks{width:min(100%,460px);gap:12px}
+.pick{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.pick img{width:100%;height:150px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(40,16,52,.22))}
+@media(max-width:520px){.pick img{height:112px}}
 .vines{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:2px}
 .vines li{display:flex;gap:12px;align-items:baseline;font-size:16px;line-height:1.6}
 .vines i{flex:none;width:14px;height:14px;border-radius:50%;transform:translateY(2px)}
@@ -103,7 +109,7 @@ footer .chat{display:inline-block;margin-top:8px;color:#e6f0b0}
 <section id="book" class="band alt"><div class="wrap">
 <h2>이정기 자전적 에세이</h2>
 <div class="book">
-<img src="../assets/book-grape.jpg" alt="『포도를 먹는 몇 가지 방법』 표지. 미색 바탕에 청포도와 적포도, 흑포도가 한 송이에 달린 그림" width="668" height="998" loading="lazy">
+<img src="../assets/book-grape-v2.jpg" alt="『포도를 먹는 몇 가지 방법』 표지. 미색 바탕에 검보라와 붉은 물결이 흐르는 그림" width="668" height="957" loading="lazy">
 <div>
 <p class="sub">포도를 먹는 몇 가지 방법</p>
 <p class="soft meta">어쩌다 공무원, 공공의 길을 묻다 · 이정기 지음 · 부크크 · 2026</p>
@@ -119,17 +125,17 @@ footer .chat{display:inline-block;margin-top:8px;color:#e6f0b0}
 <li><i style="background:#7a8f2c"></i><span><b>5부</b>더 넓어진 포도밭</span></li>
 <li><i style="background:#6b4a2e"></i><span><b>6부</b>응축된 건포도</span></li>
 </ul>
-<div class="buy">
-<a class="btn" href="https://bookk.co.kr/bookStore/6b228aba548676cc94352556" target="_blank" rel="noopener">종이책 구매 ↗</a>
-<a class="btn line" href="https://bookk.co.kr/bookStore/6b2228fc6a48c480389bfa2e" target="_blank" rel="noopener">전자책 구매 ↗</a>
+<div class="buy picks">
+<a class="pick" href="https://bookk.co.kr/bookStore/6b228aba548676cc94352556" target="_blank" rel="noopener"><img src="../assets/book-grape-paper.jpg" alt="종이책 앞표지와 뒤표지" width="960" height="646" loading="lazy"><span class="btn">종이책 구매 ↗</span></a>
+<a class="pick" href="https://bookk.co.kr/bookStore/6b2228fc6a48c480389bfa2e" target="_blank" rel="noopener"><img src="../assets/book-grape-v2.jpg" alt="전자책 표지" width="668" height="957" loading="lazy"><span class="btn line">전자책 구매 ↗</span></a>
 </div>
 <p class="soft small">종이책 25,000원 · 전자책 18,000원, 지금은 부크크에서 살 수 있습니다. 교보문고·알라딘·예스24 등 서점에는 차례로 들어갑니다.<br>생전 장례식 날짜와 장소는 정해지는 대로 이곳에 알리겠습니다.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
 <h2>내 인생의 천인보</h2>
-<p class="soft">공개를 고른 이름은 남기는 즉시 한 알씩 새겨집니다. 지금까지 <b id="cnt">0</b>명.</p>
-<ul class="names" id="names"></ul>
+<p class="soft">공개를 고른 이름은 남기는 즉시 한 알씩 새겨집니다. 지금까지 <b id="cnt">…</b>명.</p>
+<ul class="names" id="names"><li class="soft">천인보를 불러오고 있습니다.</li></ul>
 <nav class="pager" id="pager" aria-label="천인보 쪽 이동" hidden></nav>
 </div></section>
 
