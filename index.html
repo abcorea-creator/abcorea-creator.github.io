@@ -127,23 +127,11 @@ details.all[open] summary::after{content:"－"}
 .book .meta{margin:8px 0 12px;font-size:12.5px;color:var(--muted)}
 .book .btn{margin-top:auto;width:100%;justify-content:center;font-size:13px;padding:9px 4px;white-space:nowrap;letter-spacing:-.02em}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none;font-size:14.5px;font-weight:500;border:0;cursor:pointer;font-family:inherit}
-.book.new{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr);gap:14px 16px;align-items:center;padding:16px 14px}
-.book.new img{width:100%;height:auto;margin:0;box-shadow:0 6px 14px rgba(22,33,58,.18)}
-.book.new h3{font-size:19px}
-.book .badge{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.08em;color:#fff;background:var(--seal);border-radius:999px;padding:2px 10px;margin:0 0 8px}
-.book .lead{margin:0;font-size:15px;line-height:1.6}
-.book .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
-.book.new .two,.book.new .more,.book.new .lead{grid-column:1 / -1}
-.book.new .two{margin:2px auto 0;width:67%;gap:8px}
-.book.new .two .btn{font-size:10.5px;padding:7px 4px;border-radius:6px;gap:4px}
-.book .two .btn{margin-top:0}
-.book.new .two.picks{width:88%;gap:10px}
-.book .pick{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
-.book.new .pick img{width:100%;height:92px;object-fit:contain;box-shadow:none;margin:0;filter:drop-shadow(0 3px 6px rgba(22,33,58,.2))}
+.book .badge{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.08em;color:#fff;background:var(--seal);border-radius:999px;padding:2px 10px;margin:0 0 8px}
 .book .btn.line{background:transparent;color:var(--text);border:1px solid var(--line)}
-.book .more{margin:0;font-size:13.5px;text-align:center}
-.book .more a{color:var(--seal)}
-@media (max-width:420px){.book.new{grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:12px}.book .lead{font-size:14px}}
+.book .cover{display:block;text-align:center}
+.books .more{grid-column:1 / -1;margin:4px 0 0;font-size:13.5px;text-align:center}
+.books .more a{color:var(--seal)}
 
 /* 6. 방명록 */
 .gb-form{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
@@ -294,20 +282,25 @@ footer small{color:var(--on-ink-muted);font-size:12.5px}
       <p class="eyebrow">BOOKS</p>
       <h2 id="h-books">저서</h2>
       <div class="books">
-        <article class="book new">
-          <img src="assets/book-grape-v2.jpg" alt="《포도를 먹는 몇 가지 방법》 표지" width="668" height="957" loading="lazy">
+        <article class="book">
+          <a class="cover" href="https://bookk.co.kr/bookStore/6b228aba548676cc94352556" target="_blank" rel="noopener"><img src="assets/book-grape-v2.jpg" alt="《포도를 먹는 몇 가지 방법》 종이책 표지" width="668" height="957" loading="lazy"></a>
           <div>
-            <span class="badge">신간</span>
+            <span class="badge">신간 · 종이책</span>
             <h3>포도를 먹는 몇 가지 방법</h3>
             <p class="sub">어쩌다 공무원, 공공의 길을 묻다</p>
-            <p class="meta">부크크 · 2026 · 에세이</p>
+            <p class="meta">부크크 · 2026</p>
+            <a class="btn" href="https://bookk.co.kr/bookStore/6b228aba548676cc94352556" target="_blank" rel="noopener">종이책 구매 ↗</a>
           </div>
-          <p class="lead">노사모의 산파에서 첫 통합특별시의회 수석전문위원까지, 30년 ‘어공’의 기록을 여섯 빛깔 포도에 담았습니다.</p>
-          <div class="two picks">
-            <a class="pick" href="https://bookk.co.kr/bookStore/6b228aba548676cc94352556" target="_blank" rel="noopener"><img src="assets/book-grape-paper.jpg" alt="종이책 앞표지와 뒤표지" width="960" height="646" loading="lazy"><span class="btn">종이책 구매 ↗</span></a>
-            <a class="pick" href="https://bookk.co.kr/bookStore/6b2228fc6a48c480389bfa2e" target="_blank" rel="noopener"><img src="assets/book-grape-ebook.jpg" alt="전자책 표지. 미색 바탕에 청포도·적포도·흑포도가 한 송이에 달린 그림" width="560" height="792" loading="lazy"><span class="btn line">전자책 구매 ↗</span></a>
+        </article>
+        <article class="book">
+          <a class="cover" href="https://bookk.co.kr/bookStore/6b2228fc6a48c480389bfa2e" target="_blank" rel="noopener"><img src="assets/book-grape-ebook.jpg" alt="《포도를 먹는 몇 가지 방법》 전자책 표지" width="560" height="792" loading="lazy"></a>
+          <div>
+            <span class="badge">신간 · 전자책</span>
+            <h3>포도를 먹는 몇 가지 방법</h3>
+            <p class="sub">어쩌다 공무원, 공공의 길을 묻다</p>
+            <p class="meta">부크크 · 2026</p>
+            <a class="btn" href="https://bookk.co.kr/bookStore/6b2228fc6a48c480389bfa2e" target="_blank" rel="noopener">전자책 구매 ↗</a>
           </div>
-          <p class="more"><a href="grape/">생전 장례식 누리집 · 천인보에 이름 남기기 →</a></p>
         </article>
         <article class="book">
           <img src="assets/book-ai.jpg" alt="《나는 24시간 만능비서를 채용했다》 표지" width="480" height="682" loading="lazy">
@@ -327,6 +320,7 @@ footer small{color:var(--on-ink-muted);font-size:12.5px}
             <a class="btn" href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000012237591" target="_blank" rel="noopener">교보문고에서 보기 ↗</a>
           </div>
         </article>
+        <p class="more"><a href="grape/">생전 장례식 누리집 · 천인보에 이름 남기기 →</a></p>
       </div>
     </section>
 
