@@ -80,6 +80,7 @@ footer{background:var(--grape);color:#d9cce0;font-size:14px;line-height:1.6;text
 footer.band{padding-block:18px}
 #leave{padding-block:18px 20px}
 #leave h2{margin-bottom:6px}
+#leave .names-intro{margin:26px 0 0}
 #leave form{gap:6px}
 #leave label{gap:2px;font-size:14px;line-height:1.5}
 #leave input:not([type=radio]),#leave textarea{min-height:40px;padding:7px 12px;line-height:1.5}
@@ -138,15 +139,8 @@ footer .chat{display:inline-block;margin-top:8px;color:#e6f0b0}
 <p class="soft small event">생전 장례식 날짜와 장소는 정해지는 대로 이곳에 알리겠습니다.</p>
 </div></section>
 
-<section class="band"><div class="wrap">
-<h2>내 인생의 천인보</h2>
-<p class="soft">공개를 고른 이름은 남기는 즉시 한 알씩 새겨집니다. 지금까지 <b id="cnt">…</b>명.</p>
-<ul class="names" id="names"><li class="soft">천인보를 불러오고 있습니다.</li></ul>
-<nav class="pager" id="pager" aria-label="천인보 쪽 이동" hidden></nav>
-</div></section>
-
-<section id="leave" class="band alt"><div class="wrap">
-<h2>이름 한 알 남기기</h2>
+<section id="leave" class="band"><div class="wrap">
+<h2>내 인생의 천인보에 이름 남기기</h2>
 <form id="f" novalidate>
 <label>이름<input id="nm" maxlength="20" autocomplete="name"></label>
 <label>함께한 기억이나 요즘 안부 한 줄<textarea id="ln" rows="2" maxlength="500"></textarea></label>
@@ -155,6 +149,9 @@ footer .chat{display:inline-block;margin-top:8px;color:#e6f0b0}
 <button class="btn" id="sb" type="submit" style="justify-self:center">포도 한 알 올리기</button>
 <div id="msg" role="status"></div>
 </form>
+<p class="soft names-intro">공개를 고른 이름은 남기는 즉시 한 알씩 새겨집니다. 지금까지 <b id="cnt">…</b>명.</p>
+<ul class="names" id="names"><li class="soft">천인보를 불러오고 있습니다.</li></ul>
+<nav class="pager" id="pager" aria-label="천인보 쪽 이동" hidden></nav>
 </div></section>
 
 <footer class="band"><div class="wrap">
