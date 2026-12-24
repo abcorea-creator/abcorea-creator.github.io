@@ -385,6 +385,8 @@ function showPage(n, scroll){
   if(scroll){$("h-gb").scrollIntoView({behavior:"smooth",block:"start"})}
 }
 document.addEventListener("click",(e)=>{const b=e.target.closest("#gb-pager button");if(b){showPage(Number(b.dataset.p), true)}});
+/* 카톡 안 브라우저에서는 부크크 구매 링크를 휴대폰 기본 브라우저로 */
+if(/KAKAOTALK/i.test(navigator.userAgent)){document.addEventListener("click",(e)=>{const a=e.target.closest('a[href^="https://bookk.co.kr/"]');if(!a)return;e.preventDefault();location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(a.href)})}
 const SAMPLE=[
   {name:"광주의 오랜 동료",date:"2026.10.21",message:"새 출발을 응원합니다. 책 잘 읽었습니다."},
   {name:"담양 친구",date:"2026.10.21",message:"촌놈 이야기에 웃었네. 언제 밥 한번 하세."}
