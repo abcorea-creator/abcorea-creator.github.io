@@ -56,7 +56,7 @@ input,textarea{font:16px "Noto Sans KR",sans-serif;color:var(--ink);background:v
 .check input{width:22px;min-height:22px;height:22px;margin-top:4px;flex:none}
 fieldset.pick{border:1px solid var(--line);border-radius:10px;padding:4px 14px 8px;margin:0}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:67%;margin:6px auto 2px}.opts .check{display:block;position:relative;font-weight:500}.opts .check input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.opts .check span{display:flex;align-items:center;justify-content:center;min-height:32px;padding:0 6px;border-radius:999px;border:1px solid var(--line);font-size:11px;white-space:nowrap;color:var(--ink)}.opts .check input:checked+span{background:#c9dc6a;border-color:#c9dc6a;color:#24132c}.opts .check input:focus-visible+span{outline:3px solid #9fb43c;outline-offset:2px}legend{font-weight:500;font-size:15px;padding:0 6px}.check small{display:block;font-size:13px}
 .names li span{display:block;white-space:pre-line}
-.pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:16px}.pager button{min-width:36px;height:36px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px "Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;cursor:pointer}.pager button[aria-current=page]{background:var(--grape);border-color:var(--grape);color:#f6f0f8;font-weight:500}.pager button:disabled{opacity:.35;cursor:default}.pager .gap{color:var(--soft);padding:0 2px}
+.pager{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:4px;margin-top:16px;overflow:hidden;white-space:nowrap}.pager button{flex:none;min-width:32px;height:32px;padding:0 6px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px "Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;cursor:pointer}.pager button[aria-current=page]{background:var(--grape);border-color:var(--grape);color:#f6f0f8;font-weight:500}.pager button:disabled{opacity:.35;cursor:default}.pager .gap{flex:none;color:var(--soft);padding:0 1px}
 #msg{display:none;padding:14px 16px;border-radius:10px;background:light-dark(#eef4d8,#26301a);font-size:15px}
 #msg.on{display:block}
 .btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
@@ -186,9 +186,21 @@ function go(n,scroll){
 function pager(pages){
  const nav=$('pager');nav.hidden=all.length===0;
  const b=(n,label,aria,cur,dis)=>`<button type="button" data-p="${n}" aria-label="${aria}"${cur?' aria-current="page"':''}${dis?' disabled':''}>${label}</button>`;
- let nums=[];for(let i=1;i<=pages;i++){if(i===1||i===pages||Math.abs(i-page)<=1)nums.push(i);else if(nums[nums.length-1]!=='…')nums.push('…')}
- nav.innerHTML=b(page-1,'‹','이전 쪽',false,page===1)+nums.map(n=>n==='…'?'<span class="gap">…</span>':b(n,n,n+'쪽',n===page,false)).join('')+b(page+1,'›','다음 쪽',false,page===pages);
+ if(nav.hidden)return;
+ const render=k=>{const nums=slots(pages,page,k);nav.innerHTML=b(page-1,'‹','이전 쪽',false,page===1)+nums.map(n=>n==='…'?'<span class="gap">…</span>':b(n,n,n+'쪽',n===page,false)).join('')+b(page+1,'›','다음 쪽',false,page===pages)};
+ const fits=()=>{const c=nav.children;return c.length<2||c[c.length-1].getBoundingClientRect().right-c[0].getBoundingClientRect().left<=nav.clientWidth+.5};
+ let k=Math.min(pages,Math.max(5,Math.floor(nav.clientWidth/20)));render(k);
+ while(!fits()&&k>5){k--;render(k)}
 }
+function slots(pages,cur,k){
+ const r=(a,z)=>{const o=[];for(let i=a;i<=z;i++)o.push(i);return o};
+ if(pages<=k)return r(1,pages);
+ k=Math.max(k,5);
+ if(cur<=k-3)return[...r(1,k-2),'…',pages];
+ if(cur>=pages-k+4)return[1,'…',...r(pages-k+3,pages)];
+ const w=k-4,s=cur-Math.floor((w-1)/2);return[1,'…',...r(s,s+w-1),'…',pages];
+}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(all.length)pager(Math.max(1,Math.ceil(all.length/PER)))},150)});
 $('pager').addEventListener('click',e=>{const t=e.target.closest('button[data-p]');if(t&&!t.disabled)go(Number(t.dataset.p),true)});
 async function load(){
  try{const r=await fetch(API+'?book=grape');const d=await r.json();
